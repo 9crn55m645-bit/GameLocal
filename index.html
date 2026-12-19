@@ -125,45 +125,48 @@
     .bot-avatar-button:active{transform:scale(.98)}
     .bot-avatar-button:focus-visible{outline:2px solid #ffd77a;outline-offset:4px}
     .profile-difficulty{color:#ffd77a;text-shadow:0 1px 0 rgba(30,13,3,.9)}
-    .difficulty-dialog{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:0;border:1px solid rgba(210,168,102,.45);border-radius:14px;background:#102a24;color:#f1eee5;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:auto}
-    .difficulty-dialog::backdrop{background:rgba(4,12,10,.72);backdrop-filter:blur(3px)}
-    .difficulty-form{display:flex;flex-direction:column;gap:14px;padding:18px}
-    .difficulty-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-    .difficulty-head .eyebrow{margin:0 0 4px;color:#d2a866;font-size:9px;font-weight:700;letter-spacing:.14em}
-    .difficulty-head h2{margin:0;font-size:20px;line-height:1.2}
-    .difficulty-close{display:grid;width:30px;height:30px;flex:0 0 30px;place-items:center;padding:0;border:1px solid rgba(241,238,229,.2);border-radius:50%;background:transparent;color:#f1eee5;font-size:18px;line-height:1;cursor:pointer}
-    .difficulty-close:hover{border-color:#d2a866;color:#d2a866}
-    .difficulty-copy{margin:0;color:#9db2a9;font-size:12px;line-height:1.5}
-    .difficulty-copy strong{color:#f1eee5}
-    .difficulty-options{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0}
-    .difficulty-option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid rgba(241,238,229,.14);border-radius:9px;background:rgba(12,25,20,.6);cursor:pointer;transition:border-color .16s,background .16s}
-    .difficulty-option:hover{border-color:rgba(210,168,102,.5)}
-    .difficulty-option:has(input:checked){border-color:#d2a866;background:rgba(210,168,102,.12)}
-    .difficulty-option:focus-within{outline:2px solid #d2a866;outline-offset:2px}
-    .difficulty-option input{width:16px;height:16px;margin:2px 0 0;flex:0 0 16px;accent-color:#d2a866;cursor:pointer}
+    .difficulty-dialog,.npc-dialog{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:0;border:3px solid #1c0d04;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,rgba(255,214,120,.3) 0%,rgba(255,214,120,0) 58%),linear-gradient(180deg,#2e3d48 0%,#17242c 46%,#0a1116 100%);color:#f1eee5;box-shadow:0 0 0 2px #e0a94a,0 0 0 5px #1c0d04,0 8px 0 #120802,0 12px 0 #0a0401,0 24px 44px rgba(0,0,0,.78),inset 0 2px 0 rgba(255,240,200,.35),inset 0 -6px 0 rgba(0,0,0,.45);overflow:auto}
+    .npc-dialog{width:min(460px,calc(100vw - 28px))}
+    .difficulty-dialog::backdrop,.npc-dialog::backdrop{background:radial-gradient(circle at 50% 45%,rgba(24,14,4,.5) 0%,rgba(4,8,7,.88) 72%);backdrop-filter:blur(4px)}
+    .difficulty-dialog[open],.npc-dialog[open]{animation:result-pop .42s cubic-bezier(.2,1.35,.4,1) both}
+    .difficulty-form,.npc-panel{display:flex;flex-direction:column;gap:14px;padding:20px 18px 18px}
+    .difficulty-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:2px solid rgba(28,13,4,.85);box-shadow:0 1px 0 rgba(255,228,170,.18)}
+    .difficulty-head .eyebrow{margin:0 0 4px;color:#ffd77a;font-size:9px;font-weight:800;letter-spacing:.18em;text-shadow:0 1px 0 rgba(0,0,0,.7)}
+    .difficulty-head h2{margin:0;font:900 22px/1.1 Arial,Helvetica,sans-serif;letter-spacing:.01em;color:#ffe9b0;text-shadow:0 1px 0 #7a3d08,0 2px 0 #5c2c05,0 3px 0 #3f1c03,0 4px 0 #261002,0 6px 6px rgba(0,0,0,.6)}
+    .difficulty-close{display:grid;width:34px;height:34px;flex:0 0 34px;place-items:center;padding:0;border:2px solid #1c0d04;border-radius:50%;background:linear-gradient(180deg,#ffd0c8 0%,#e2604f 45%,#9c241b 100%);color:#2a0805;font:900 18px/1 Arial,Helvetica,sans-serif;cursor:pointer;box-shadow:0 3px 0 #6e1a14,0 5px 0 #3a0d0a,0 8px 10px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.25);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+    .difficulty-close:hover{filter:brightness(1.1);transform:translateY(-1px)}
+    .difficulty-close:active{transform:translateY(3px);box-shadow:0 1px 0 #6e1a14,0 2px 0 #3a0d0a,0 4px 6px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.25)}
+    .difficulty-copy{margin:0;color:#c9d6d0;font-size:12px;line-height:1.5;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+    .difficulty-copy strong{color:#ffe9b0}
+    .difficulty-options{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;border:0}
+    .difficulty-option{position:relative;display:flex;align-items:flex-start;gap:10px;padding:10px 12px 11px;border:2px solid #1c0d04;border-radius:12px;background:linear-gradient(180deg,rgba(255,232,180,.16) 0%,rgba(255,232,180,0) 46%,rgba(0,0,0,.3) 100%),linear-gradient(180deg,#2a3a44 0%,#16232b 100%);box-shadow:0 3px 0 #0a1116,0 5px 0 #05090c,0 8px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.28),inset 0 -2px 0 rgba(0,0,0,.4);cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+    .difficulty-option:hover{transform:translateY(-2px);border-color:#8a5a1e;box-shadow:0 5px 0 #0a1116,0 7px 0 #05090c,0 11px 13px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.35),inset 0 -2px 0 rgba(0,0,0,.4)}
+    .difficulty-option:has(input:checked){border-color:#e0a94a;background:linear-gradient(180deg,rgba(255,214,120,.34) 0%,rgba(255,214,120,.08) 46%,rgba(0,0,0,.25) 100%),linear-gradient(180deg,#3a4a52 0%,#1c2a32 100%);box-shadow:0 0 0 2px #e0a94a,0 3px 0 #6b3f0e,0 5px 0 #3a1f0c,0 9px 12px rgba(0,0,0,.5),0 0 18px rgba(255,200,90,.35),inset 0 1px 0 rgba(255,240,200,.45),inset 0 -2px 0 rgba(0,0,0,.4)}
+    .difficulty-option:active{transform:translateY(2px);box-shadow:0 1px 0 #0a1116,0 2px 0 #05090c,0 4px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.25),inset 0 -1px 0 rgba(0,0,0,.4)}
+    .difficulty-option:focus-within{outline:2px solid #ffd77a;outline-offset:3px}
+    .difficulty-option input{width:18px;height:18px;margin:1px 0 0;flex:0 0 18px;accent-color:#e0a94a;cursor:pointer}
     .difficulty-option-body{display:flex;flex-direction:column;gap:2px;min-width:0}
-    .difficulty-option-body strong{font-size:13px;color:#f1eee5}
-    .difficulty-option-body span{font-size:11px;line-height:1.4;color:#9db2a9}
-    .difficulty-actions{display:flex;justify-content:flex-end;gap:8px}
-    .difficulty-cancel,.difficulty-apply{padding:9px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
-    .difficulty-cancel{border:1px solid rgba(241,238,229,.2);background:transparent;color:#f1eee5}
-    .difficulty-cancel:hover{border-color:#d2a866}
-    .difficulty-apply{border:1px solid #d2a866;background:#d2a866;color:#102a24}
-    .difficulty-apply:hover{background:#e0b97a}
-    .difficulty-cancel:focus-visible,.difficulty-apply:focus-visible,.difficulty-close:focus-visible{outline:2px solid #d2a866;outline-offset:2px}
-    @media(max-width:430px){.difficulty-form{gap:10px;padding:14px}.difficulty-head h2{font-size:18px}.difficulty-option{padding:8px 10px}.difficulty-option-body span{font-size:10px}.difficulty-cancel,.difficulty-apply{padding:8px 12px}}
-    .npc-dialog{width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:0;border:1px solid rgba(210,168,102,.45);border-radius:14px;background:#102a24;color:#f1eee5;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:auto}
-    .npc-dialog::backdrop{background:rgba(4,12,10,.72);backdrop-filter:blur(3px)}
-    .npc-panel{display:flex;flex-direction:column;gap:14px;padding:18px}
-    .npc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-    .npc-option{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 8px 10px;border:1px solid rgba(241,238,229,.14);border-radius:12px;background:rgba(12,25,20,.6);color:#f1eee5;cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
-    .npc-option:hover{border-color:rgba(210,168,102,.55);transform:translateY(-2px)}
-    .npc-option[aria-pressed="true"]{border-color:#d2a866;background:rgba(210,168,102,.14);box-shadow:inset 0 0 0 1px #d2a866}
-    .npc-option:focus-visible{outline:2px solid #d2a866;outline-offset:2px}
-    .npc-option img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#18231f}
-    .npc-option span{font-size:11px;font-weight:700;line-height:1.25;text-align:center;color:#f1eee5}
-    .npc-option[aria-pressed="true"] span{color:#d2a866}
-    @media(max-width:430px){.npc-panel{gap:10px;padding:14px}.npc-grid{gap:8px}.npc-option{padding:6px 6px 8px;gap:5px}.npc-option span{font-size:10px}}
+    .difficulty-option-body strong{font-size:13px;color:#ffe9b0;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+    .difficulty-option-body span{font-size:11px;line-height:1.4;color:#b9c8c2}
+    .difficulty-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:2px}
+    .difficulty-cancel,.difficulty-apply{padding:11px 18px;border:2px solid #1c0d04;border-radius:11px;font:900 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+    .difficulty-cancel{background:linear-gradient(180deg,#5a6a72 0%,#33424a 45%,#1c272d 100%);color:#f1eee5;box-shadow:0 4px 0 #0a1116,0 6px 0 #05090c,0 9px 12px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.3)}
+    .difficulty-cancel:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .difficulty-cancel:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1116,0 2px 0 #05090c,0 4px 6px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.3)}
+    .difficulty-apply{background:linear-gradient(180deg,#ffe9a8 0%,#f0b84a 45%,#b97a22 100%);color:#2a1203;box-shadow:0 4px 0 #6b3f0e,0 6px 0 #3a1f0c,0 9px 12px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.25)}
+    .difficulty-apply:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .difficulty-apply:active{transform:translateY(3px);box-shadow:0 1px 0 #6b3f0e,0 2px 0 #3a1f0c,0 4px 6px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.25)}
+    .difficulty-cancel:focus-visible,.difficulty-apply:focus-visible,.difficulty-close:focus-visible{outline:3px solid #ffd77a;outline-offset:3px}
+    .npc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .npc-option{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 8px 10px;border:2px solid #1c0d04;border-radius:14px;background:linear-gradient(180deg,rgba(255,232,180,.16) 0%,rgba(255,232,180,0) 46%,rgba(0,0,0,.3) 100%),linear-gradient(180deg,#2a3a44 0%,#16232b 100%);color:#f1eee5;cursor:pointer;box-shadow:0 3px 0 #0a1116,0 5px 0 #05090c,0 8px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.28),inset 0 -2px 0 rgba(0,0,0,.4);transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+    .npc-option:hover{transform:translateY(-2px);border-color:#8a5a1e;box-shadow:0 5px 0 #0a1116,0 7px 0 #05090c,0 11px 13px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.35),inset 0 -2px 0 rgba(0,0,0,.4)}
+    .npc-option:active{transform:translateY(2px);box-shadow:0 1px 0 #0a1116,0 2px 0 #05090c,0 4px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.25),inset 0 -1px 0 rgba(0,0,0,.4)}
+    .npc-option[aria-pressed="true"]{border-color:#e0a94a;background:linear-gradient(180deg,rgba(255,214,120,.34) 0%,rgba(255,214,120,.08) 46%,rgba(0,0,0,.25) 100%),linear-gradient(180deg,#3a4a52 0%,#1c2a32 100%);box-shadow:0 0 0 2px #e0a94a,0 3px 0 #6b3f0e,0 5px 0 #3a1f0c,0 9px 12px rgba(0,0,0,.5),0 0 18px rgba(255,200,90,.35),inset 0 1px 0 rgba(255,240,200,.45),inset 0 -2px 0 rgba(0,0,0,.4)}
+    .npc-option:focus-visible{outline:3px solid #ffd77a;outline-offset:3px}
+    .npc-option img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:2px solid #1c0d04;border-radius:10px;background:#18231f;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+    .npc-option span{font-size:11px;font-weight:800;line-height:1.25;text-align:center;color:#f1eee5;text-shadow:0 1px 0 rgba(0,0,0,.65)}
+    .npc-option[aria-pressed="true"] span{color:#ffe9b0}
+    @media(max-width:430px){.difficulty-form,.npc-panel{gap:8px;padding:12px}.difficulty-head h2{font-size:18px}.difficulty-options{gap:8px}.difficulty-option{padding:7px 10px 8px}.difficulty-option-body span{font-size:10px}.difficulty-cancel,.difficulty-apply{padding:9px 13px}.npc-grid{gap:8px}.npc-option{padding:6px 6px 8px;gap:5px}.npc-option span{font-size:10px}}
   </style>
   <style>
     #weather-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
@@ -177,6 +180,7 @@
   <style>
     .match-profiles{align-items:flex-start;padding-bottom:10px}
     .profile-slot{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:calc(50% - 40px);min-width:0}
+    .profile-slot--bot{align-items:flex-end}
     .profile-slot .profile-card{width:100%}
     .match-center{display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 48px;width:48px}
     .ball8-link{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;text-decoration:none;cursor:pointer;background:radial-gradient(circle at 50% 30%,#3a2412,#120802 75%);box-shadow:0 0 0 1.5px #e0a94a,0 0 0 3px #1c0d04,0 3px 0 #120802,0 5px 7px rgba(0,0,0,.6),0 0 12px rgba(255,200,90,.35);transition:transform .16s ease,box-shadow .16s ease}
@@ -264,7 +268,7 @@
       .chip-amount{font-size:12px}
     }
     @media(prefers-reduced-motion:reduce){
-      .result-dialog[open],.result-card,.result-badge,.result-reward,.result-rays,.result-glow,.result-title-face{animation:none}
+      .result-dialog[open],.result-card,.result-badge,.result-reward,.result-rays,.result-glow,.result-title-face,.difficulty-dialog[open],.npc-dialog[open]{animation:none}
       .result-chip{display:none}
     }
   </style>
@@ -299,19 +303,21 @@
         </div>
         <div class="match-center">
           <span class="match-vs" aria-hidden="true" data-text="VS"><span class="match-vs-face">VS</span></span>
+        </div>
+        <div class="profile-slot profile-slot--bot">
+          <div class="profile-card profile-card--bot">
+            <button type="button" class="bot-avatar-button avatar-medallion" id="bot-difficulty-button" aria-haspopup="dialog" aria-controls="difficulty-dialog" aria-label="Change bot difficulty. Current: Master" title="Change bot difficulty">
+              <img class="bot-avatar" src="./img/bot-veterano.png" alt="" />
+            </button>
+            <div class="profile-info">
+              <label class="profile-name"><span class="sr-only">Bot name</span><input class="rainbow-name" id="bot-name" value="Opponent" maxlength="18" autocomplete="off" /></label>
+              <span class="profile-level" id="bot-group">BOT · OPEN</span>
+              <span class="profile-level profile-difficulty" id="bot-difficulty">DIFFICULTY · MASTER</span>
+            </div>
+          </div>
           <a class="ball8-link" href="https://webeng-prod-pool-web-static.pool.miniclippt.com/dist/v1.0.0/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open 8 Ball Pool in a new tab" title="Open 8 Ball Pool">
             <img class="ball8-logo" src="./img/ball-8.png" alt="" width="26" height="26" />
           </a>
-        </div>
-        <div class="profile-card profile-card--bot">
-          <button type="button" class="bot-avatar-button avatar-medallion" id="bot-difficulty-button" aria-haspopup="dialog" aria-controls="difficulty-dialog" aria-label="Change bot difficulty. Current: Master" title="Change bot difficulty">
-            <img class="bot-avatar" src="./img/bot-veterano.png" alt="" />
-          </button>
-          <div class="profile-info">
-            <label class="profile-name"><span class="sr-only">Bot name</span><input class="rainbow-name" id="bot-name" value="Opponent" maxlength="18" autocomplete="off" /></label>
-            <span class="profile-level" id="bot-group">BOT · OPEN</span>
-            <span class="profile-level profile-difficulty" id="bot-difficulty">DIFFICULTY · MASTER</span>
-          </div>
         </div>
       </div>
       <div class="game-board"><div class="table-frame"><div class="table-observer" id="table-observer"><button type="button" class="observer-avatar-button" id="npc-picker-button" aria-haspopup="dialog" aria-controls="npc-dialog" aria-label="Change observer NPC. Current: Dog with headphones" title="Change NPC"><img class="observer-avatar" id="observer-avatar" src="./img/npc-dog.png" alt="" decoding="async" /></button><span class="observer-tag"><span class="observer-eye"></span><span id="observer-name">Dog with headphones</span></span></div><canvas id="pool-table" class="pool-canvas" width="1000" height="560" role="img" aria-label="Pool table. Move the pointer to aim and double-click to shoot."></canvas><p class="table-hint" id="table-hint">Aim with the pointer · double-click to shoot</p></div></div>
@@ -388,15 +394,15 @@
       </div>
       <div class="result-content">
         <div class="result-badge" aria-hidden="true"><img src="./img/ball-8.png" alt="" width="58" height="58" /></div>
-        <p class="result-kicker" id="result-kicker">PARTIDA TERMINADA</p>
-        <h2 class="result-title" id="result-title" data-text="¡HAS GANADO!"><span class="result-title-face" id="result-title-face">¡HAS GANADO!</span></h2>
-        <p class="result-subtitle" id="result-subtitle">Recibiste fichas de póker</p>
+        <p class="result-kicker" id="result-kicker">MATCH OVER</p>
+        <h2 class="result-title" id="result-title" data-text="YOU WIN!"><span class="result-title-face" id="result-title-face">YOU WIN!</span></h2>
+        <p class="result-subtitle" id="result-subtitle">You received poker chips</p>
         <div class="result-reward">
           <span class="chip-icon chip-icon--big" aria-hidden="true"></span>
           <span class="result-amount" id="result-amount">+500</span>
         </div>
-        <p class="result-detail" id="result-detail">Ganador: Player</p>
-        <button type="button" class="result-button" id="result-button">JUGAR OTRA VEZ</button>
+        <p class="result-detail" id="result-detail">Winner: Player</p>
+        <button type="button" class="result-button" id="result-button">PLAY AGAIN</button>
       </div>
     </div>
   </dialog>
@@ -1124,11 +1130,11 @@
     function showResultAlert(playerWon,delta,winnerName){
       resultDialog.classList.toggle("is-win",playerWon);
       resultDialog.classList.toggle("is-lose",!playerWon);
-      const title=playerWon?"¡HAS GANADO!":"HAS PERDIDO";
+      const title=playerWon?"YOU WIN!":"YOU LOSE!";
       resultTitle.dataset.text=title;resultTitleFace.textContent=title;
-      resultKicker.textContent=playerWon?"¡MESA CONQUISTADA!":"PARTIDA TERMINADA";
-      resultSubtitle.textContent=playerWon?"Recibiste fichas de póker":delta<0?"Perdiste fichas de póker":"Te quedaste sin fichas";
-      resultDetail.textContent=`Ganador: ${winnerName}`;
+      resultKicker.textContent=playerWon?"TABLE CONQUERED!":"MATCH OVER";
+      resultSubtitle.textContent=playerWon?"You received poker chips":delta<0?"You lost poker chips":"You ran out of chips";
+      resultDetail.textContent=`Winner: ${winnerName}`;
       const sign=delta<0?"−":"+",target=Math.abs(delta);
       resultAmount.classList.toggle("is-negative",delta<0);
       cancelAnimationFrame(resultTween);
