@@ -1,8 +1,16 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react"
 import tokyoTableTexture from "../img/img_tableTokyo-hd.b0ae20bb.png"
+import cueTexture from "../img/Table_Standard_Cue.b48aa6f3.png"
+import ballAtlas from "../img/img_ingame-hd.fb59b0f1.png"
 
 const TABLE = { width: 1000, height: 560, rail: 34, radius: 12 }
 const BALL_RADIUS = 13
+const BALL_SPRITES = {
+  1: [338, 544], 2: [306, 575], 3: [369, 544], 4: [338, 575],
+  5: [401, 544], 6: [369, 575], 7: [401, 575], 8: [456, 554],
+  9: [580, 554], 10: [518, 554], 11: [487, 554], 12: [548, 518],
+  13: [580, 518], 14: [549, 554], 15: [584, 481],
+}
 const POCKETS = [
   [TABLE.rail, TABLE.rail], [TABLE.width / 2, TABLE.rail], [TABLE.width - TABLE.rail, TABLE.rail],
   [TABLE.rail, TABLE.height - TABLE.rail], [TABLE.width / 2, TABLE.height - TABLE.rail], [TABLE.width - TABLE.rail, TABLE.height - TABLE.rail],
@@ -30,7 +38,7 @@ function ballColor(number) {
   return colors[(number - 1) % 8 + 1]
 }
 
-function drawTable(ctx, balls, aim, moving, tableTexture) {
+function drawTable(ctx, balls, aim, moving, tableTexture, cueSprite, ballAtlasImage) {
   const { width, height, rail } = TABLE
   ctx.clearRect(0, 0, width, height)
   ctx.fillStyle = "#503620"
@@ -76,12 +84,20 @@ function drawTable(ctx, balls, aim, moving, tableTexture) {
     ctx.lineTo(cue.x + Math.cos(aim) * 190, cue.y + Math.sin(aim) * 190)
     ctx.stroke()
     ctx.restore()
-    ctx.strokeStyle = "#c99a5c"
-    ctx.lineWidth = 7
-    ctx.beginPath()
-    ctx.moveTo(cue.x - Math.cos(aim) * 18, cue.y - Math.sin(aim) * 18)
-    ctx.lineTo(cue.x - Math.cos(aim) * 120, cue.y - Math.sin(aim) * 120)
-    ctx.stroke()
+    if (cueSprite?.complete && cueSprite.naturalWidth) {
+      ctx.save()
+      ctx.translate(cue.x - Math.cos(aim) * 18, cue.y - Math.sin(aim) * 18)
+      ctx.rotate(aim + Math.PI)
+      ctx.drawImage(cueSprite, 0, -8, 180, 16)
+      ctx.restore()
+    } else {
+      ctx.strokeStyle = "#c99a5c"
+      ctx.lineWidth = 7
+      ctx.beginPath()
+      ctx.moveTo(cue.x - Math.cos(aim) * 18, cue.y - Math.sin(aim) * 18)
+      ctx.lineTo(cue.x - Math.cos(aim) * 120, cue.y - Math.sin(aim) * 120)
+      ctx.stroke()
+    }
   }
   for (const ball of balls) {
     if (ball.pocketed) continue
@@ -94,7 +110,14 @@ function drawTable(ctx, balls, aim, moving, tableTexture) {
     ctx.arc(ball.x, ball.y, BALL_RADIUS, 0, Math.PI * 2)
     ctx.fill()
     ctx.restore()
-    if (ball.number > 0) {
+    if (ballAtlasImage?.complete && ballAtlasImage.naturalWidth) {
+      if (ball.number === 0) {
+        ctx.drawImage(ballAtlasImage, 28, 28, 398, 398, ball.x - BALL_RADIUS, ball.y - BALL_RADIUS, BALL_RADIUS * 2, BALL_RADIUS * 2)
+      } else {
+        const [spriteX, spriteY] = BALL_SPRITES[ball.number]
+        ctx.drawImage(ballAtlasImage, spriteX, spriteY, 30, 30, ball.x - BALL_RADIUS, ball.y - BALL_RADIUS, BALL_RADIUS * 2, BALL_RADIUS * 2)
+      }
+    } else if (ball.number > 0) {
       ctx.fillStyle = ball.number === 8 ? "#eee9db" : "#f8f5ec"
       ctx.beginPath()
       ctx.arc(ball.x, ball.y, 7.5, 0, Math.PI * 2)
@@ -177,7 +200,7 @@ function stepPhysics(balls) {
 
 const PoolTable = forwardRef(function PoolTable({ power, resetId, onShot, onRest }, ref) {
   const canvasRef = useRef(null)
-  const tableTextureRef = useRef(null)
+  const texturesRef = useRef({})
   const ballsRef = useRef(makeRack())
   const aimRef = useRef(0)
   const movingRef = useRef(false)
@@ -193,11 +216,15 @@ const PoolTable = forwardRef(function PoolTable({ power, resetId, onShot, onRest
   }, [resetId])
 
   useEffect(() => {
-    const texture = new Image()
-    texture.src = tokyoTableTexture
-    tableTextureRef.current = texture
+    const table = new Image()
+    const cue = new Image()
+    const balls = new Image()
+    table.src = tokyoTableTexture
+    cue.src = cueTexture
+    balls.src = ballAtlas
+    texturesRef.current = { table, cue, balls }
     return () => {
-      tableTextureRef.current = null
+      texturesRef.current = {}
     }
   }, [])
 
@@ -215,7 +242,8 @@ const PoolTable = forwardRef(function PoolTable({ power, resetId, onShot, onRest
           callbacksRef.current.onRest(sunk)
         }
       }
-      drawTable(ctx, ballsRef.current, aimRef.current, movingRef.current, tableTextureRef.current)
+      const { table, cue, balls } = texturesRef.current
+      drawTable(ctx, ballsRef.current, aimRef.current, movingRef.current, table, cue, balls)
       frame = window.requestAnimationFrame(render)
     }
     render()
