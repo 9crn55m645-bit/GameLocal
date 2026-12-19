@@ -69,32 +69,40 @@
   <style>
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .game-layout{grid-template-rows:auto 1fr}
-    .match-profiles{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-width:0;padding:0 2px 12px}
-    .profile-card{display:flex;align-items:center;gap:10px;width:calc(50% - 24px);min-width:0;padding:7px 11px;border:1px solid rgba(241,238,229,.15);border-radius:8px;background:rgba(12,25,20,.72)}
+    .match-profiles{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-width:0;padding:0 2px 18px}
+    .profile-card{position:relative;display:flex;align-items:center;gap:11px;width:calc(50% - 40px);min-width:0;padding:9px 14px 11px;border:2px solid #1c0d04;border-radius:14px;background:linear-gradient(180deg,rgba(255,232,180,.38) 0%,rgba(255,232,180,.12) 20%,rgba(0,0,0,0) 44%,rgba(0,0,0,.3) 100%),linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 10%,rgba(0,0,0,0) 90%,rgba(0,0,0,.28) 100%),url("./img/wood-plaque.png") center/cover no-repeat,#6b3d1c;box-shadow:0 4px 0 #3a1f0c,0 7px 0 #241207,0 9px 0 #150a03,0 15px 18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,232,180,.5),inset 0 -4px 0 rgba(0,0,0,.38),inset 2px 0 0 rgba(255,220,160,.16),inset -2px 0 0 rgba(0,0,0,.32)}
+    .profile-card::before{content:"";position:absolute;inset:4px;border-radius:9px;pointer-events:none;border:1px solid rgba(30,14,4,.55);box-shadow:inset 0 1px 0 rgba(255,228,170,.28),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,228,170,.18);background:linear-gradient(180deg,rgba(255,240,205,.16) 0%,rgba(255,240,205,0) 38%)}
+    .profile-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff0b8 0 1.2px,#e0a94a 1.8px 3px,#7a4a12 3.6px 4.4px,rgba(0,0,0,.55) 4.8px,transparent 5.4px) left 7px top 7px/11px 11px no-repeat,radial-gradient(circle at 50% 50%,#fff0b8 0 1.2px,#e0a94a 1.8px 3px,#7a4a12 3.6px 4.4px,rgba(0,0,0,.55) 4.8px,transparent 5.4px) right 7px top 7px/11px 11px no-repeat,radial-gradient(circle at 50% 50%,#fff0b8 0 1.2px,#e0a94a 1.8px 3px,#7a4a12 3.6px 4.4px,rgba(0,0,0,.55) 4.8px,transparent 5.4px) left 7px bottom 7px/11px 11px no-repeat,radial-gradient(circle at 50% 50%,#fff0b8 0 1.2px,#e0a94a 1.8px 3px,#7a4a12 3.6px 4.4px,rgba(0,0,0,.55) 4.8px,transparent 5.4px) right 7px bottom 7px/11px 11px no-repeat}
     .profile-card--bot{flex-direction:row-reverse;text-align:right}
-    .profile-avatar,.bot-avatar{display:grid;width:38px;height:38px;flex:0 0 38px;place-items:center;border:2px solid rgba(241,238,229,.72);border-radius:50%;object-fit:cover;background:#18231f}
-    .bot-avatar{color:#f1eee5;font:700 22px Arial,sans-serif;object-position:50% 6%;box-shadow:inset 0 0 0 2px #18231f,inset 0 0 0 4px rgba(241,238,229,.7)}
+    .profile-card--bot .rainbow-name{text-align:right}
+    .avatar-medallion{position:relative;display:grid;place-items:center;flex:0 0 auto;width:46px;height:46px;padding:3px;border:0;border-radius:50%;background:conic-gradient(from 210deg,#8a5a1e,#ffe9a8 16%,#c98f3a 36%,#6b3f14 56%,#f3c877 78%,#8a5a1e);box-shadow:0 0 0 2px #241106,0 4px 0 #1a0c04,0 7px 9px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,245,210,.75),inset 0 -2px 2px rgba(0,0,0,.55)}
+    .avatar-medallion::after{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:linear-gradient(155deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.1) 26%,rgba(255,255,255,0) 46%);box-shadow:inset 0 0 0 1.5px rgba(20,8,2,.8),inset 0 -3px 5px rgba(0,0,0,.45)}
+    .profile-avatar,.bot-avatar{position:absolute;top:3px;left:3px;display:block;width:calc(100% - 6px);height:calc(100% - 6px);border:0;border-radius:50%;object-fit:cover;background:#18231f}
+    .bot-avatar{object-position:50% 6%}
     .is-bot-turn .spin-control,.is-bot-turn .power-control{opacity:.5}
     .is-bot-turn #spin-pad{cursor:default}
     .profile-info{display:flex;flex-direction:column;gap:4px;min-width:0}
     .profile-name{display:block;min-width:0}
-    .rainbow-name{display:block;width:100%;min-width:0;padding:0;border:0;background:linear-gradient(90deg,#ff6b64,#ffd166,#72dfa9,#70b7ff,#d18cff,#ff6b64);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:transparent;caret-color:#f1eee5;font:700 14px/1.15 Arial,sans-serif;letter-spacing:.02em;animation:rainbow-flow 4s linear infinite}
-    .rainbow-name:focus-visible{outline:2px solid #d2a866;outline-offset:3px;border-radius:2px}
-    .profile-level{color:#9db2a9;font-size:9px;font-weight:700;letter-spacing:.12em}
-    .profile-level strong{color:#f1eee5;font-size:11px}
-    .match-vs{display:grid;width:32px;height:32px;flex:0 0 32px;place-items:center;border:1px solid rgba(210,168,102,.42);border-radius:50%;background:#102a24;color:#d2a866;font-size:10px;font-weight:700;letter-spacing:.08em}
+    .rainbow-name{display:block;width:100%;min-width:0;padding:0;border:0;background:linear-gradient(90deg,#ff6b64,#ffd166,#72dfa9,#70b7ff,#d18cff,#ff6b64);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:transparent;caret-color:#f1eee5;font:800 15px/1.15 Arial,sans-serif;letter-spacing:.02em;animation:rainbow-flow 4s linear infinite;filter:drop-shadow(0 1px 0 rgba(28,12,3,.9)) drop-shadow(0 0 5px rgba(0,0,0,.35))}
+    .rainbow-name:focus-visible{outline:2px solid #ffd77a;outline-offset:3px;border-radius:2px}
+    .profile-level{color:#f6e3bd;font-size:9px;font-weight:700;letter-spacing:.12em;text-shadow:0 1px 0 rgba(30,13,3,.85)}
+    .profile-level strong{color:#fff4d8;font-size:11px}
+    .match-vs{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border:2px solid #e0a94a;border-radius:50%;background:radial-gradient(circle at 50% 28%,#4a2c12 0%,#2a1608 55%,#120802 100%);box-shadow:0 0 0 2px #1c0d04,0 5px 0 #120802,0 9px 14px rgba(0,0,0,.65),inset 0 2px 2px rgba(255,230,170,.4),inset 0 -5px 7px rgba(0,0,0,.85);font:900 20px/1 Arial,Helvetica,sans-serif;letter-spacing:.02em;perspective:220px;animation:vs-glow 2.6s ease-in-out infinite}
+    .match-vs::before{content:attr(data-text);position:absolute;inset:0;display:grid;place-items:center;color:#8a5518;transform:rotateX(16deg) rotateY(-14deg);text-shadow:0 1px 0 #7a4a12,0 2px 0 #6b3f0e,0 3px 0 #5a340c,0 4px 0 #4a2a0a,0 5px 0 #3a2008,0 6px 0 #2e1a06,0 7px 0 #241304,0 8px 0 #1a0d04,0 10px 7px rgba(0,0,0,.75);z-index:0}
+    .match-vs-face{position:relative;z-index:1;display:block;background:linear-gradient(180deg,#fffbe8 0%,#ffe08a 32%,#f2b244 62%,#c47e22 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;transform:rotateX(16deg) rotateY(-14deg);filter:drop-shadow(0 1px 0 rgba(255,255,255,.45))}
+    @keyframes vs-glow{0%,100%{box-shadow:0 0 0 2px #1c0d04,0 5px 0 #120802,0 9px 14px rgba(0,0,0,.65),0 0 0 0 rgba(255,200,90,0),inset 0 2px 2px rgba(255,230,170,.4),inset 0 -5px 7px rgba(0,0,0,.85)}50%{box-shadow:0 0 0 2px #1c0d04,0 5px 0 #120802,0 9px 14px rgba(0,0,0,.65),0 0 16px 2px rgba(255,200,90,.45),inset 0 2px 2px rgba(255,230,170,.4),inset 0 -5px 7px rgba(0,0,0,.85)}}
     @keyframes rainbow-flow{to{background-position:250% 0}}
     .table-hint.is-visible{display:block!important;z-index:3;bottom:12px;border:1px solid rgba(210,168,102,.42);background:rgba(12,25,20,.92)}
     .pool-canvas.is-ball-in-hand{cursor:copy}
     .shoot-button:disabled{cursor:not-allowed;opacity:.45;filter:saturate(.25) brightness(.75);transform:none;box-shadow:0 0 0 2px #04070a,0 0 0 3px rgba(120,220,255,.18),0 7px 0 #04070a,0 12px 18px rgba(0,0,0,.5),inset 0 2px 2px rgba(255,255,255,.18),inset 0 -5px 7px rgba(0,0,0,.85)}
-    @media(max-width:650px){.game-layout{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}.match-profiles{grid-column:1;grid-row:1;gap:8px;padding:0 0 2px}.profile-card{width:calc(50% - 13px);gap:7px;padding:6px 8px}.profile-avatar,.bot-avatar{width:32px;height:32px;flex-basis:32px}.profile-level{font-size:8px}.rainbow-name{font-size:12px}.match-vs{width:28px;height:28px;flex-basis:28px}.play-controls{grid-column:1;grid-row:2}.game-board{grid-column:1;grid-row:3}}
-    @media(max-width:390px){.match-profiles{gap:4px}.profile-card{gap:6px;padding:5px 6px}.profile-avatar,.bot-avatar{width:29px;height:29px;flex-basis:29px}.rainbow-name{font-size:11px}.profile-level{font-size:7px}.profile-level strong{font-size:9px}.match-vs{width:25px;height:25px;flex-basis:25px;font-size:9px}}
-    @media(prefers-reduced-motion:reduce){.rainbow-name{animation:none;background-position:center}}
+    @media(max-width:650px){.game-layout{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}.match-profiles{grid-column:1;grid-row:1;gap:8px;padding:0 0 14px}.profile-card{width:calc(50% - 27px);gap:8px;padding:7px 9px 9px;border-radius:12px}.avatar-medallion{width:38px;height:38px}.profile-level{font-size:8px}.rainbow-name{font-size:12px}.match-vs{width:38px;height:38px;flex-basis:38px;font-size:14px}.play-controls{grid-column:1;grid-row:2}.game-board{grid-column:1;grid-row:3}}
+    @media(max-width:390px){.match-profiles{gap:4px;padding-bottom:12px}.profile-card{width:calc(50% - 20px);gap:6px;padding:6px 7px 8px;border-radius:10px}.profile-card::after{background:radial-gradient(circle at 50% 50%,#fff0b8 0 1px,#e0a94a 1.5px 2.5px,#7a4a12 3px 3.6px,rgba(0,0,0,.55) 4px,transparent 4.5px) left 5px top 5px/9px 9px no-repeat,radial-gradient(circle at 50% 50%,#fff0b8 0 1px,#e0a94a 1.5px 2.5px,#7a4a12 3px 3.6px,rgba(0,0,0,.55) 4px,transparent 4.5px) right 5px top 5px/9px 9px no-repeat,radial-gradient(circle at 50% 50%,#fff0b8 0 1px,#e0a94a 1.5px 2.5px,#7a4a12 3px 3.6px,rgba(0,0,0,.55) 4px,transparent 4.5px) left 5px bottom 5px/9px 9px no-repeat,radial-gradient(circle at 50% 50%,#fff0b8 0 1px,#e0a94a 1.5px 2.5px,#7a4a12 3px 3.6px,rgba(0,0,0,.55) 4px,transparent 4.5px) right 5px bottom 5px/9px 9px no-repeat}.avatar-medallion{width:32px;height:32px}.rainbow-name{font-size:11px}.profile-level{font-size:7px;letter-spacing:.04em}.profile-level strong{font-size:9px}.match-vs{width:32px;height:32px;flex-basis:32px;font-size:12px}}
+    @media(prefers-reduced-motion:reduce){.rainbow-name{animation:none;background-position:center}.match-vs{animation:none}}
   </style>
   <style>
-    .profile-xp-label{color:#d2a866;font-size:8px;font-weight:700;letter-spacing:.08em}
-    .profile-xp-track{display:block;width:min(150px,100%);height:4px;overflow:hidden;border-radius:4px;background:rgba(241,238,229,.18)}
-    .profile-xp-progress{display:block;width:0;height:100%;border-radius:inherit;background:#d2a866;transition:width .35s ease}
+    .profile-xp-label{color:#ffe2a6;font-size:8px;font-weight:700;letter-spacing:.08em;text-shadow:0 1px 0 rgba(30,13,3,.85)}
+    .profile-xp-track{display:block;width:min(150px,100%);height:6px;overflow:hidden;border:1px solid #1c0d04;border-radius:4px;background:linear-gradient(180deg,#1a0c04,#3a1f0c);box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 1px 0 rgba(255,228,170,.25)}
+    .profile-xp-progress{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(180deg,#fff0b8 0%,#f0b84a 45%,#b97a22 100%);box-shadow:0 0 6px rgba(255,200,90,.6);transition:width .35s ease}
     @media(max-width:650px){.profile-xp-label{font-size:7px}.profile-xp-track{width:100px}}
   </style>
   <style>
@@ -112,11 +120,11 @@
     @media(prefers-reduced-motion:reduce){.observer-eye{animation:none}.observer-avatar{transition:none}}
   </style>
   <style>
-    .bot-avatar-button{display:grid;flex:0 0 auto;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
-    .bot-avatar-button .bot-avatar{transition:border-color .18s,transform .18s}
-    .bot-avatar-button:hover .bot-avatar{border-color:#d2a866;transform:scale(1.06)}
-    .bot-avatar-button:focus-visible{outline:2px solid #d2a866;outline-offset:3px}
-    .profile-difficulty{color:#d2a866}
+    .bot-avatar-button{cursor:pointer;transition:transform .18s ease,filter .18s ease}
+    .bot-avatar-button:hover{transform:scale(1.07);filter:brightness(1.12)}
+    .bot-avatar-button:active{transform:scale(.98)}
+    .bot-avatar-button:focus-visible{outline:2px solid #ffd77a;outline-offset:4px}
+    .profile-difficulty{color:#ffd77a;text-shadow:0 1px 0 rgba(30,13,3,.9)}
     .difficulty-dialog{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:0;border:1px solid rgba(210,168,102,.45);border-radius:14px;background:#102a24;color:#f1eee5;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:auto}
     .difficulty-dialog::backdrop{background:rgba(4,12,10,.72);backdrop-filter:blur(3px)}
     .difficulty-form{display:flex;flex-direction:column;gap:14px;padding:18px}
@@ -180,7 +188,7 @@
       <div class="game-heading"><div><p class="eyebrow">OPEN TABLE · ENDLESS MATCH</p><h1 id="game-title">Your table. Your shot.</h1><p class="subtitle">Aim with the pointer and control the power before you strike.</p></div><button type="button" class="reset-button" id="new-game"><span aria-hidden="true">↻</span> New game</button></div>
       <div class="match-profiles" role="group" aria-label="Match profiles">
         <div class="profile-card">
-          <img class="profile-avatar" src="./Avatar_LG_Player.7df746da.png" alt="" />
+          <span class="avatar-medallion"><img class="profile-avatar" src="./Avatar_LG_Player.7df746da.png" alt="" /></span>
           <div class="profile-info">
             <label class="profile-name"><span class="sr-only">Player name</span><input class="rainbow-name" id="player-name" value="Player" maxlength="18" autocomplete="off" /></label>
             <span class="profile-level" id="player-group">PLAYER · OPEN</span>
@@ -188,9 +196,9 @@
             <span class="profile-xp-track" role="progressbar" aria-label="Player experience" aria-valuemin="0" aria-valuemax="9000" aria-valuenow="0"><span class="profile-xp-progress" id="player-xp-progress"></span></span>
           </div>
         </div>
-        <span class="match-vs" aria-hidden="true">VS</span>
+        <span class="match-vs" aria-hidden="true" data-text="VS"><span class="match-vs-face">VS</span></span>
         <div class="profile-card profile-card--bot">
-          <button type="button" class="bot-avatar-button" id="bot-difficulty-button" aria-haspopup="dialog" aria-controls="difficulty-dialog" aria-label="Change bot difficulty. Current: Master" title="Change bot difficulty">
+          <button type="button" class="bot-avatar-button avatar-medallion" id="bot-difficulty-button" aria-haspopup="dialog" aria-controls="difficulty-dialog" aria-label="Change bot difficulty. Current: Master" title="Change bot difficulty">
             <img class="bot-avatar" src="./img/bot-veterano.png" alt="" />
           </button>
           <div class="profile-info">
