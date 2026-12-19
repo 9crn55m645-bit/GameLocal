@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react"
+import tokyoTableTexture from "../img/img_tableTokyo-hd.b0ae20bb.png"
 
 const TABLE = { width: 1000, height: 560, rail: 34, radius: 12 }
 const BALL_RADIUS = 13
@@ -29,7 +30,7 @@ function ballColor(number) {
   return colors[(number - 1) % 8 + 1]
 }
 
-function drawTable(ctx, balls, aim, moving) {
+function drawTable(ctx, balls, aim, moving, tableTexture) {
   const { width, height, rail } = TABLE
   ctx.clearRect(0, 0, width, height)
   ctx.fillStyle = "#503620"
@@ -44,6 +45,14 @@ function drawTable(ctx, balls, aim, moving) {
   ctx.beginPath()
   ctx.roundRect(rail, rail, width - rail * 2, height - rail * 2, 10)
   ctx.fill()
+  if (tableTexture?.complete && tableTexture.naturalWidth) {
+    ctx.save()
+    ctx.beginPath()
+    ctx.roundRect(rail, rail, width - rail * 2, height - rail * 2, 10)
+    ctx.clip()
+    ctx.drawImage(tableTexture, 278, 0, 242, 480, rail, rail, width - rail * 2, height - rail * 2)
+    ctx.restore()
+  }
   ctx.strokeStyle = "rgba(239, 224, 188, .3)"
   ctx.lineWidth = 1
   ctx.beginPath()
@@ -168,6 +177,7 @@ function stepPhysics(balls) {
 
 const PoolTable = forwardRef(function PoolTable({ power, resetId, onShot, onRest }, ref) {
   const canvasRef = useRef(null)
+  const tableTextureRef = useRef(null)
   const ballsRef = useRef(makeRack())
   const aimRef = useRef(0)
   const movingRef = useRef(false)
@@ -183,6 +193,15 @@ const PoolTable = forwardRef(function PoolTable({ power, resetId, onShot, onRest
   }, [resetId])
 
   useEffect(() => {
+    const texture = new Image()
+    texture.src = tokyoTableTexture
+    tableTextureRef.current = texture
+    return () => {
+      tableTextureRef.current = null
+    }
+  }, [])
+
+  useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas.getContext("2d")
     let frame
@@ -196,7 +215,7 @@ const PoolTable = forwardRef(function PoolTable({ power, resetId, onShot, onRest
           callbacksRef.current.onRest(sunk)
         }
       }
-      drawTable(ctx, ballsRef.current, aimRef.current, movingRef.current)
+      drawTable(ctx, ballsRef.current, aimRef.current, movingRef.current, tableTextureRef.current)
       frame = window.requestAnimationFrame(render)
     }
     render()
