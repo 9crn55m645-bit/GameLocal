@@ -285,12 +285,12 @@ const PoolTable = forwardRef(function PoolTable({ power, resetId, onShot, onRest
         width={TABLE.width}
         height={TABLE.height}
         role="img"
-        aria-label="Mesa de billar. Mueve el puntero para apuntar y usa el botón Tirar."
+        aria-label="Pool table. Move the pointer to aim and use the Shoot button."
         onPointerMove={updateAim}
         onPointerDown={updateAim}
         onDoubleClick={shoot}
       />
-      <p className="table-hint">Mueve el puntero para apuntar · doble clic para tirar</p>
+      <p className="table-hint">Move the pointer to aim · double-click to shoot</p>
     </div>
   )
 })
